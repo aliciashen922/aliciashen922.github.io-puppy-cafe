@@ -17,6 +17,6 @@ npm run dev
 
 The workflow `.github/workflows/deploy.yml` builds and deploys the site on pushes to `main`. In **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
 
-The Vite base path is `/aliciashen922.github.io-puppy-match-/` and must match this repository name exactly (including the trailing hyphen).
+The Vite base path is `/puppy-match/` to match this repository name.
 
 Scores are saved in your browser's localStorage. Clearing site data resets the saved high score.
