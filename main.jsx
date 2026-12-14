@@ -1,51 +1,8 @@
 import React,{useState,useEffect,useRef} from 'react';import{createRoot}from'react-dom/client';import './styles.css';
-const dogs=[['Bean','#30211e','#9d684c'],['Momo','#ef792e','#fff1d2'],['Mochi','#e9a1d6','#fff4f7'],['Coco','#873b2c','#f1cdb2'],['Sunny','#ffe02b','#fff7bb'],['Snow','#f2f0ed','#ffffff'],['YY','#858891','#d6d3d8']];
+const dogs=[['Bean','#3b2a28','#9c6448'],['Momo','#d77442','#fff1d8'],['Mochi','#e5a1d0','#fff4fa'],['Coco','#b45c3b','#f4d7be'],['Sunny','#f2c84b','#fff0a6'],['Snow','#f4eee0','#ffffff'],['YY','#858187','#c6bec0']];
 const sizes=[19,25,32,40,49,59,71];
 const W=360,H=480;
-function sprite(ctx,i,x,y,r){
- const [,fur,cream]=dogs[i];
- ctx.save();ctx.translate(x,y);ctx.scale(r/19,r/19);
- const p=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(a,b,w,h)};
- const dark='#392d30',eye='#201d24',white='#ffffff',pink='#ef9eaa';
- // Seven different silhouettes: dachshund, shiba, poodle, corgi, retriever, samoyed, gray toy poodle.
- if(i===0){ // Bean: long drooping black-brown ears, tan eyebrows
-   p(-17,-9,7,22,dark);p(10,-9,7,22,dark);p(-16,-8,5,18,fur);p(11,-8,5,18,fur);
-   p(-12,-14,24,29,dark);p(-10,-12,20,25,fur);p(-7,-8,5,3,cream);p(2,-8,5,3,cream);
- }else if(i===1){ // Momo: sharp triangular shiba ears and white blaze
-   p(-16,-18,11,18,dark);p(5,-18,11,18,dark);p(-13,-15,6,12,fur);p(7,-15,6,12,fur);
-   p(-15,-11,30,28,dark);p(-13,-9,26,24,fur);p(-4,-10,8,8,cream);
- }else if(i===2){ // Mochi: rounded pink curls and puffy side ears
-   for(const [a,b] of [[-14,-17],[-7,-20],[2,-20],[9,-17],[-18,-10],[12,-10]]){p(a,b,8,9,dark);p(a+1,b+1,6,7,fur)}
-   p(-15,-13,30,29,dark);p(-13,-11,26,25,fur);
-   p(-17,-3,7,15,fur);p(10,-3,7,15,fur);
- }else if(i===3){ // Coco: huge upright corgi ears, red-brown face, cream blaze
-   p(-17,-20,12,22,dark);p(5,-20,12,22,dark);p(-14,-17,7,16,fur);p(7,-17,7,16,fur);
-   p(-15,-10,30,27,dark);p(-13,-8,26,23,fur);p(-3,-8,6,13,cream);
- }else if(i===4){ // Sunny: golden retriever floppy ears and golden top tuft
-   p(-17,-10,9,25,dark);p(8,-10,9,25,dark);p(-15,-8,7,22,'#dfae10');p(8,-8,7,22,'#dfae10');
-   p(-12,-15,24,30,dark);p(-10,-13,20,26,fur);p(-4,-18,8,7,fur);
- }else if(i===5){ // Snow: broad white fluffy samoyed with spiky cheeks
-   p(-16,-17,10,18,dark);p(6,-17,10,18,dark);p(-14,-14,7,14,cream);p(7,-14,7,14,cream);
-   p(-18,-8,36,24,dark);p(-16,-10,32,27,fur);p(-19,-1,5,12,fur);p(14,-1,5,12,fur);
- }else{ // YY: distinct silver-gray rounded teddy haircut, soft curls
-   for(const [a,b] of [[-13,-18],[-5,-21],[4,-20],[10,-17],[-18,-10],[12,-10]]){p(a,b,9,10,dark);p(a+1,b+1,7,8,fur)}
-   p(-15,-14,30,31,dark);p(-13,-12,26,27,fur);p(-17,-5,6,16,fur);p(11,-5,6,16,fur);
-   p(-7,-12,14,4,'#a5a8b1');
- }
- // Different muzzle sizes keep the characters recognizable on small tiles.
- if(i===0){p(-8,2,16,11,cream);p(-4,0,8,6,cream)}
- else if(i===1){p(-10,4,20,9,cream);p(-6,1,12,8,cream)}
- else if(i===2||i===6){p(-8,3,16,11,cream);p(-6,0,12,8,cream)}
- else if(i===3){p(-10,3,20,11,cream);p(-5,0,10,9,cream)}
- else if(i===4){p(-9,3,18,12,cream);p(-6,0,12,9,cream)}
- else {p(-9,4,18,10,cream)}
- // Large high-contrast pixel eyes, soft blush, nose and mouth.
- p(-9,-5,6,6,eye);p(3,-5,6,6,eye);p(-8,-4,2,2,white);p(4,-4,2,2,white);
- p(-12,3,3,3,pink);p(9,3,3,3,pink);
- p(-3,5,6,4,eye);p(-1,9,2,3,eye);
- if(i===5){p(-5,12,10,2,'#db8195')}else{p(-5,12,4,2,eye);p(1,12,4,2,eye)}
- ctx.restore()
-}
+function sprite(ctx,i,x,y,r){const [,fur,cream]=dogs[i];ctx.save();ctx.translate(x,y);ctx.scale(r/16,r/16);const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};const outline='#49352f';rect(-10,-13,20,27,outline);rect(-14,-9,28,18,outline);rect(-8,-15,16,2,outline);rect(-9,-12,18,25,fur);rect(-13,-8,26,16,fur);rect(-8,10,16,3,fur);if([1,3,5].includes(i)){for(const s of [-1,1]){let a=s<0?-13:7;rect(a,-15,6,9,outline);rect(a+1,-14,4,7,fur);rect(a+2,-12,2,4,cream)}}else{for(const a of [-15,9]){rect(a,-9,6,16,outline);rect(a+1,-8,4,14,fur)}}if([2,5,6].includes(i)){rect(-7,-14,14,4,fur);rect(-11,-11,22,4,fur)}rect(-7,2,14,8,cream);rect(-4,0,8,11,cream);rect(-8,-5,4,5,outline);rect(4,-5,4,5,outline);rect(-7,-5,1,1,'#fff');rect(5,-5,1,1,'#fff');rect(-2,2,4,3,outline);rect(-1,5,2,3,outline);rect(-4,8,8,1,outline);rect(-12,1,3,2,'#e6a2a0');rect(9,1,3,2,'#e6a2a0');ctx.restore()}
 
 const N=8,levels=[[500,90],[1000,80],[1500,70],[2000,60],[2500,60]],rand=()=>Math.floor(Math.random()*7);
 function runs(b){let out=[];for(let axis of [0,1])for(let line=0;line<N;line++){let a=Array.from({length:N},(_,j)=>axis?j*N+line:line*N+j);for(let j=0;j<N;){let k=j+1;while(k<N&&b[a[k]]===b[a[j]])k++;if(k-j>=3&&b[a[j]]>=0)out.push({cells:a.slice(j,k),axis});j=k}}return out}
