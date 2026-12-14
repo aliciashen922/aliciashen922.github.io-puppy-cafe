@@ -1,43 +1,22 @@
-# Puppy Café 🐾
+# Puppy Match: YY's Adventure 🐾
 
-A cozy, playable puppy café game built with React + Vite.
+A timed, puppy-themed match-three puzzle game built with React and Vite.
 
-## Run locally
+## Play
 
-1. Install Node.js (LTS): https://nodejs.org/
-2. Open this folder in a terminal.
-3. Run:
+Swap adjacent puppies to match three or more of a kind. Score enough points before the timer runs out to advance through Adventure levels, or chase your high score in Time Attack mode. Matching four or five puppies triggers stronger clears and grants bonus time.
+
+## Develop locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-4. Open the local URL printed by Vite.
-
-## Build
-
-```bash
-npm run build
-npm run preview
-```
-
 ## Deploy to GitHub Pages
 
-1. Create a GitHub repository and upload the contents of this folder.
-2. Open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
-3. The included workflow at `.github/workflows/deploy.yml` builds and deploys the site automatically after each push to `main` (or `master`).
-4. If your repository is a project repository (not `username.github.io`), edit `vite.config.js` and change `base: './'` to `base: '/YOUR-REPOSITORY-NAME/'` if assets do not resolve correctly. For example, repository `puppy-cafe` uses `base: '/puppy-cafe/'`.
-5. Push the change. Check the **Actions** tab for a successful deployment.
+The workflow `.github/workflows/deploy.yml` builds and deploys the site on pushes to `main`. In **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
 
-The game stores progress in the browser's localStorage. Clearing browser site data will reset that local save.
+The Vite base path is `/aliciashen922.github.io-puppy-match-/` and must match this repository name exactly (including the trailing hyphen).
 
-## Features
-
-- Café scene with interactive puppy visitors
-- Drink orders, preparation and serving
-- Pet, treat and play interactions
-- Coins and unlockable puppy collection
-- Café decoration shop
-- Friendship progress and achievements
-- Responsive layout and local save
+Scores are saved in your browser's localStorage. Clearing site data resets the saved high score.
