@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
@@ -39,6 +39,13 @@ jobs:
           path: ./dist
       - name: Allow Pages artifact metadata to propagate
         run: sleep 25
+      # One-time recovery of a previously cancelled Pages deployment that still holds the deployment lock.
+      - name: Clear stale Pages deployment lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/deployments/d2c44ef1e2b94f1b08c9363782d21ab3a3c4978f/cancel" || echo "Old Pages deployment already finished, or cancellation unavailable."
+          sleep 10
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
